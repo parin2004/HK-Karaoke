@@ -38,12 +38,15 @@ from cryptography.fernet import Fernet, InvalidToken
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-ROOMS_FILE = BASE_DIR / "rooms.json"
 
 
 def _watermusic_env(name: str, default: str = "") -> str:
     # Keep existing deployments working while their environment is migrated.
     return os.environ.get(f"WATERMUSIC_{name}", os.environ.get(f"WATERWEB_{name}", default))
+
+
+# Keep runtime state outside the application directory in container deployments.
+ROOMS_FILE = Path(_watermusic_env("ROOMS_FILE", str(BASE_DIR / "rooms.json"))).expanduser()
 
 
 HOST = _watermusic_env("HOST", "127.0.0.1")
