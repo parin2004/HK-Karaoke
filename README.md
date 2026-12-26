@@ -240,6 +240,10 @@ WATERMUSIC_PUBLIC_URL=https://music.example.com python3 server.py
 (ค่าเริ่มต้น `~/.local/state/watermusic/`) ควรสำรองกุญแจอย่างปลอดภัยควบคู่กับข้อมูลที่เข้ารหัส
 ชื่อไฟล์กุญแจขึ้นอยู่กับโฟลเดอร์ที่ติดตั้ง หากย้ายที่ติดตั้งต้องใช้กุญแจคู่เดิมในการกู้ข้อมูล
 
+### ติดตั้งแบบ Intranet เฉพาะกิจ
+
+ดูคู่มือ `INTRANET-WINDOWS.md` และใช้ `start-xampp-lan.bat` เพื่อให้มือถือและจอ TV ในวงงานเลี้ยงเชื่อมต่อ Backend โดยตรงผ่าน LAN ไม่ต้องใช้ Public URL
+
 ### ติดตั้งบน Windows + XAMPP
 
 หากต้องการใช้เครื่อง Windows ที่ติดตั้ง XAMPP อยู่แล้ว ให้ดูคู่มือ `WINDOWS-XAMPP.md` และใช้ `start-xampp.bat` เพื่อเริ่ม Python Backend ส่วน Apache ของ XAMPP ทำหน้าที่ Reverse Proxy ได้ แอปไม่จำเป็นต้องใช้ MySQL ของ XAMPP
