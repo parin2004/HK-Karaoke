@@ -240,6 +240,12 @@ WATERMUSIC_PUBLIC_URL=https://music.example.com python3 server.py
 (ค่าเริ่มต้น `~/.local/state/watermusic/`) ควรสำรองกุญแจอย่างปลอดภัยควบคู่กับข้อมูลที่เข้ารหัส
 ชื่อไฟล์กุญแจขึ้นอยู่กับโฟลเดอร์ที่ติดตั้ง หากย้ายที่ติดตั้งต้องใช้กุญแจคู่เดิมในการกู้ข้อมูล
 
+### ติดตั้งบน Windows + XAMPP
+
+หากต้องการใช้เครื่อง Windows ที่ติดตั้ง XAMPP อยู่แล้ว ให้ดูคู่มือ `WINDOWS-XAMPP.md` และใช้ `start-xampp.bat` เพื่อเริ่ม Python Backend ส่วน Apache ของ XAMPP ทำหน้าที่ Reverse Proxy ได้ แอปไม่จำเป็นต้องใช้ MySQL ของ XAMPP
+
+ดาวน์โหลด ZIP ของ Branch นี้: https://github.com/parin2004/HK-Karaoke/archive/refs/heads/hankha-new-year-2027.zip
+
 ### Deploy ด้วย Docker Compose (แนะนำ)
 
 เตรียม Ubuntu Server ที่มี Docker Engine และ Docker Compose plugin พร้อมโดเมนที่ชี้ DNS มายัง Public IP ของเซิร์ฟเวอร์ จากนั้นเปิดพอร์ต TCP 80/443 (และ UDP 443 สำหรับ HTTP/3 หากต้องการ)
