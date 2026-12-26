@@ -1,0 +1,26 @@
+name: Validate project
+
+on:
+  push:
+    branches: ["main", "hankha-new-year-2027"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python backend
+        run: python -m py_compile server.py
+      - name: Check required files
+        run: |
+          test -f public/index.html
+          test -f public/host.html
+          test -f public/guest.html
+          test -f requirements.txt
+          test -f Dockerfile
+          test -f docker-compose.yml

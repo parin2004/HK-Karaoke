@@ -1,0 +1,46 @@
+services:
+  karaoke:
+    build: .
+    container_name: hankha-karaoke
+    restart: unless-stopped
+    environment:
+      WATERMUSIC_HOST: 0.0.0.0
+      WATERMUSIC_PORT: 8080
+      WATERMUSIC_PUBLIC_URL: https://${DOMAIN}
+      WATERMUSIC_ROOMS_FILE: /data/rooms.json
+      XDG_STATE_HOME: /data/state
+      # Optional. Basic search and playback do not require this key.
+      WATERMUSIC_YOUTUBE_API_KEY: ${WATERMUSIC_YOUTUBE_API_KEY:-}
+    volumes:
+      - karaoke_data:/data
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  caddy:
+    image: caddy:2
+    container_name: hankha-karaoke-caddy
+    restart: unless-stopped
+    depends_on:
+      karaoke:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  karaoke_data:
+  caddy_data:
+  caddy_config:

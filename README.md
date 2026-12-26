@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.svg" alt="WaterMusic" width="480">
+  <img src="logo.svg" alt="WaterMusic — Hankha Hospital New Year Karaoke 2027" width="480">
 </p>
 
 > **Language:** [English](#english) · [ภาษาไทย](#ภาษาไทย)
@@ -7,7 +7,7 @@
 > **หมายเหตุ:** โปรเจกต์นี้พัฒนาขึ้นโดยใช้ AI ทั้งหมด  
 > **Note:** This project was developed entirely using AI.
 
-A Music Shooter-style collaborative music system: display the **main screen** on a TV or laptop, let everyone **scan the QR code** with their phones, and add YouTube songs to a shared queue in real time.
+**Hankha Hospital New Year Karaoke 2027 · Neon Party**  \n\nA customized event edition of WaterMusic for the Hankha Hospital New Year celebration. The upstream project and its original authors remain credited below.\n\nA Music Shooter-style collaborative music system: display the **main screen** on a TV or laptop, let everyone **scan the QR code** with their phones, and add YouTube songs to a shared queue in real time.
 
 ---
 
@@ -44,8 +44,8 @@ A Music Shooter-style collaborative music system: display the **main screen** on
 ### Installation & Run
 
 ```bash
-git clone https://github.com/your-username/WaterMusic.git
-cd WaterMusic
+git clone --branch hankha-new-year-2027 https://github.com/parin2004/HK-Karaoke.git
+cd HK-Karaoke
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
 
@@ -179,7 +179,7 @@ Released under the [GNU General Public License v3.0](./LICENSE) (SPDX: `GPL-3.0-
 <a name="ภาษาไทย"></a>
 ## ภาษาไทย (Thai)
 
-ระบบเปิดเพลงร่วมกันสไตล์ Music Shooter โดยเปิด **หน้าจอหลัก** บนทีวีหรือแล็ปท็อป ให้ทุกคนใช้มือถือ **สแกน QR Code** เพื่อเพิ่มเพลงจาก YouTube เข้าคิวเพลงร่วมกันแบบเรียลไทม์
+**Hankha Hospital New Year Karaoke 2027 · Neon Party**\n\nรุ่นปรับแต่งสำหรับงานปีใหม่โรงพยาบาลหันคา โดยต่อยอดจาก WaterMusic และคงเครดิตผู้พัฒนาต้นฉบับไว้\n\nระบบเปิดเพลงร่วมกันสไตล์ Music Shooter โดยเปิด **หน้าจอหลัก** บนทีวีหรือแล็ปท็อป ให้ทุกคนใช้มือถือ **สแกน QR Code** เพื่อเพิ่มเพลงจาก YouTube เข้าคิวเพลงร่วมกันแบบเรียลไทม์
 
 ### คุณสมบัติ
 
@@ -211,8 +211,8 @@ Released under the [GNU General Public License v3.0](./LICENSE) (SPDX: `GPL-3.0-
 ### ติดตั้งและเริ่มใช้งาน
 
 ```bash
-git clone https://github.com/your-username/WaterMusic.git
-cd WaterMusic
+git clone https://github.com/parin2004/HK-Karaoke.git
+cd HK-Karaoke
 python3 -m venv .venv && source .venv/bin/activate   # ไม่บังคับ แต่แนะนำ
 pip install -r requirements.txt
 
@@ -239,6 +239,45 @@ WATERMUSIC_PUBLIC_URL=https://music.example.com python3 server.py
 กุญแจเข้ารหัสไฟล์ห้องและคำเชิญ QR แยกกัน เก็บไว้ใน `$XDG_STATE_HOME/watermusic/`
 (ค่าเริ่มต้น `~/.local/state/watermusic/`) ควรสำรองกุญแจอย่างปลอดภัยควบคู่กับข้อมูลที่เข้ารหัส
 ชื่อไฟล์กุญแจขึ้นอยู่กับโฟลเดอร์ที่ติดตั้ง หากย้ายที่ติดตั้งต้องใช้กุญแจคู่เดิมในการกู้ข้อมูล
+
+### ติดตั้งแบบ Intranet เฉพาะกิจ
+
+ดูคู่มือ `INTRANET-WINDOWS.md` และใช้ `start-xampp-lan.bat` เพื่อให้มือถือและจอ TV ในวงงานเลี้ยงเชื่อมต่อ Backend โดยตรงผ่าน LAN ไม่ต้องใช้ Public URL
+
+### ติดตั้งบน Windows + XAMPP
+
+หากต้องการใช้เครื่อง Windows ที่ติดตั้ง XAMPP อยู่แล้ว ให้ดูคู่มือ `WINDOWS-XAMPP.md` และใช้ `start-xampp.bat` เพื่อเริ่ม Python Backend ส่วน Apache ของ XAMPP ทำหน้าที่ Reverse Proxy ได้ แอปไม่จำเป็นต้องใช้ MySQL ของ XAMPP
+
+ดาวน์โหลด ZIP ของ Branch นี้: https://github.com/parin2004/HK-Karaoke/archive/refs/heads/hankha-new-year-2027.zip
+
+### Deploy ด้วย Docker Compose (แนะนำ)
+
+เตรียม Ubuntu Server ที่มี Docker Engine และ Docker Compose plugin พร้อมโดเมนที่ชี้ DNS มายัง Public IP ของเซิร์ฟเวอร์ จากนั้นเปิดพอร์ต TCP 80/443 (และ UDP 443 สำหรับ HTTP/3 หากต้องการ)
+
+```bash
+git clone https://github.com/parin2004/HK-Karaoke.git
+cd HK-Karaoke
+cp .env.example .env
+nano .env
+```
+
+แก้ `DOMAIN` ในไฟล์ `.env` เป็นโดเมนจริงของคุณ เช่น `karaoke.example.com` แล้วเริ่มระบบ:
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f karaoke caddy
+```
+
+เมื่อ DNS และพอร์ตพร้อม Caddy จะขอใบรับรอง TLS ให้อัตโนมัติ จากนั้นเข้า `https://โดเมนของคุณ/` และเปิดจอใหญ่ที่ `https://โดเมนของคุณ/host/<ชื่อห้อง>`
+
+**ข้อมูลถาวรและการสำรอง:** Docker volume `karaoke_data` เก็บทั้งไฟล์ห้องที่เข้ารหัสและกุญแจเข้ารหัสใน `/data` อย่าลบ volume นี้เมื่ออัปเดตระบบ สำรองข้อมูลด้วย:
+
+```bash
+docker compose exec -T karaoke tar -C /data -czf - . > hankha-karaoke-data-backup.tar.gz
+```
+
+อัปเดตเวอร์ชันภายหลังด้วย `git pull` และ `docker compose up -d --build` โดยเก็บ volumes เดิมไว้เสมอ หากไม่มีโดเมนหรือ Public IP ที่เข้าถึงได้จากอินเทอร์เน็ต ระบบจะยังไม่สามารถออก HTTPS URL สาธารณะให้แขกสแกนจากเครือข่ายมือถือได้
 
 ตัวอย่าง **Caddy** สำหรับโฮสต์ขึ้นจริง:
 
