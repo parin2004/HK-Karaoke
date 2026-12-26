@@ -44,7 +44,7 @@
 ### Installation & Run
 
 ```bash
-git clone https://github.com/parin2004/HK-Karaoke.git
+git clone --branch hankha-new-year-2027 https://github.com/parin2004/HK-Karaoke.git
 cd HK-Karaoke
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
