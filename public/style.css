@@ -1,16 +1,16 @@
-/* WaterMusic — blue water theme ("shoot songs to the big screen") */
+/* Hankha Hospital New Year Karaoke 2027 — Neon Party theme */
 :root {
-  --bg: #04122f;
-  --panel: #0a1f44;
-  --panel-2: #10306b;
-  --line: #1c3f7d;
+  --bg: #09051f;
+  --panel: #171034;
+  --panel-2: #26164d;
+  --line: #59318a;
   --text: #eaf2ff;
-  --muted: #9db8e4;
-  --accent: #38bdf8;
-  --accent-2: #22d3ee;
-  --on-accent: #04122f;
-  --button-secondary: #113861;
-  --button-secondary-hover: #184e7a;
+  --muted: #c3afd9;
+  --accent: #ff4fd8;
+  --accent-2: #39e7ff;
+  --on-accent: #180821;
+  --button-secondary: #281747;
+  --button-secondary-hover: #3a1d5d;
   --ok: #34d27b;
   --danger: #ff6b6b;
   --radius: 14px;
@@ -23,10 +23,11 @@
 html, body { margin: 0; min-height: 100%; }
 body {
   background:
-    radial-gradient(1000px 500px at 85% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
-    radial-gradient(900px 500px at -10% 15%, rgba(59, 130, 246, 0.16), transparent 60%),
+    radial-gradient(1000px 500px at 85% -10%, rgba(57, 231, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 15%, rgba(255, 79, 216, 0.17), transparent 60%),
     var(--bg);
   background-attachment: fixed;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 79, 216, 0.10), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(57, 231, 255, 0.08), transparent 48%);
   color: var(--text);
   font-family: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
