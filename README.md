@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.svg" alt="WaterMusic" width="480">
+  <img src="logo.svg" alt="WaterMusic — Hankha Hospital New Year Karaoke 2027" width="480">
 </p>
 
 > **Language:** [English](#english) · [ภาษาไทย](#ภาษาไทย)
@@ -7,7 +7,7 @@
 > **หมายเหตุ:** โปรเจกต์นี้พัฒนาขึ้นโดยใช้ AI ทั้งหมด  
 > **Note:** This project was developed entirely using AI.
 
-A Music Shooter-style collaborative music system: display the **main screen** on a TV or laptop, let everyone **scan the QR code** with their phones, and add YouTube songs to a shared queue in real time.
+**Hankha Hospital New Year Karaoke 2027 · Neon Party**  \n\nA customized event edition of WaterMusic for the Hankha Hospital New Year celebration. The upstream project and its original authors remain credited below.\n\nA Music Shooter-style collaborative music system: display the **main screen** on a TV or laptop, let everyone **scan the QR code** with their phones, and add YouTube songs to a shared queue in real time.
 
 ---
 
@@ -44,8 +44,8 @@ A Music Shooter-style collaborative music system: display the **main screen** on
 ### Installation & Run
 
 ```bash
-git clone https://github.com/your-username/WaterMusic.git
-cd WaterMusic
+git clone https://github.com/parin2004/HK-Karaoke.git
+cd HK-Karaoke
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
 
@@ -179,7 +179,7 @@ Released under the [GNU General Public License v3.0](./LICENSE) (SPDX: `GPL-3.0-
 <a name="ภาษาไทย"></a>
 ## ภาษาไทย (Thai)
 
-ระบบเปิดเพลงร่วมกันสไตล์ Music Shooter โดยเปิด **หน้าจอหลัก** บนทีวีหรือแล็ปท็อป ให้ทุกคนใช้มือถือ **สแกน QR Code** เพื่อเพิ่มเพลงจาก YouTube เข้าคิวเพลงร่วมกันแบบเรียลไทม์
+**Hankha Hospital New Year Karaoke 2027 · Neon Party**\n\nรุ่นปรับแต่งสำหรับงานปีใหม่โรงพยาบาลหันคา โดยต่อยอดจาก WaterMusic และคงเครดิตผู้พัฒนาต้นฉบับไว้\n\nระบบเปิดเพลงร่วมกันสไตล์ Music Shooter โดยเปิด **หน้าจอหลัก** บนทีวีหรือแล็ปท็อป ให้ทุกคนใช้มือถือ **สแกน QR Code** เพื่อเพิ่มเพลงจาก YouTube เข้าคิวเพลงร่วมกันแบบเรียลไทม์
 
 ### คุณสมบัติ
 
@@ -211,7 +211,7 @@ Released under the [GNU General Public License v3.0](./LICENSE) (SPDX: `GPL-3.0-
 ### ติดตั้งและเริ่มใช้งาน
 
 ```bash
-git clone https://github.com/your-username/WaterMusic.git
+git clone https://github.com/parin2004/HK-Karaoke.git
 cd WaterMusic
 python3 -m venv .venv && source .venv/bin/activate   # ไม่บังคับ แต่แนะนำ
 pip install -r requirements.txt
